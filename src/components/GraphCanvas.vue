@@ -26,7 +26,7 @@ const options: Options = {
   },
   edges: {
     width: 2,
-    smooth: false, // ✅ Исправлено: просто false вместо объекта
+    smooth: false, 
     font: {
       size: 14,
       align: "middle",
@@ -78,9 +78,9 @@ function convertToVisFormat() {
 }
 
 onMounted(() => {
-  console.log("GraphCanvas монтируется...");
-  console.log("Контейнер:", containerRef.value);
-  console.log("Размеры:", containerRef.value?.getBoundingClientRect());
+  // console.log("GraphCanvas монтируется...");
+  // console.log("Контейнер:", containerRef.value);
+  // console.log("Размеры:", containerRef.value?.getBoundingClientRect());
 
   if (!containerRef.value) {
     console.error("Контейнер не найден!");
@@ -88,8 +88,8 @@ onMounted(() => {
   }
 
   const { visNodes, visEdges } = convertToVisFormat();
-  console.log("Конвертированные узлы:", visNodes);
-  console.log("Конвертированные рёбра:", visEdges);
+  // console.log("Конвертированные узлы:", visNodes);
+  // console.log("Конвертированные рёбра:", visEdges);
 
   nodesDataSet.value = new DataSet(visNodes);
   edgesDataSet.value = new DataSet(visEdges);
@@ -100,7 +100,7 @@ onMounted(() => {
   };
 
   network = new Network(containerRef.value, data, options);
-  console.log("Network создан:", network);
+  // console.log("Network создан:", network);
 
   network.on("click", (params) => {
     console.log("Клик по графу:", params);
@@ -119,7 +119,7 @@ onMounted(() => {
   network.on("dragEnd", (params) => {
     if (params.nodes.length > 0) {
       const nodeId = params.nodes[0];
-      const position = network!.getPosition(nodeId); // ✅ Исправлено
+      const position = network!.getPosition(nodeId);
       console.log("Перетащили узел:", nodeId, "на позицию:", position);
       graphStore.updateNodePosition(nodeId, position.x, position.y);
     }
@@ -129,7 +129,7 @@ onMounted(() => {
 watch(
   () => [graphStore.nodes, graphStore.edges],
   () => {
-    console.log("Стор изменился, перерисовываем...");
+    // console.log("Стор изменился, перерисовываем...");
     if (!nodesDataSet.value || !edgesDataSet.value) return;
 
     const { visNodes, visEdges } = convertToVisFormat();
