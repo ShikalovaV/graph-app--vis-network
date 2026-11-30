@@ -1,4 +1,4 @@
-import { GraphNode, GraphEdge, AlgorithmStep } from "../types/graph";
+import type { GraphNode, GraphEdge, AlgorithmStep } from "../types/graph";
 
 function getNeighbors(
   nodeId: string,
@@ -7,10 +7,18 @@ function getNeighbors(
   const result: { neighborId: string; edgeId: string; weight: number }[] = [];
   for (const edge of edges) {
     if (edge.sourceId === nodeId) {
-      result.push({ neighborId: edge.targetId, edgeId: edge.id, weight: edge.weight });
+      result.push({
+        neighborId: edge.targetId,
+        edgeId: edge.id,
+        weight: edge.weight,
+      });
     }
     if (!edge.directed && edge.targetId === nodeId) {
-      result.push({ neighborId: edge.sourceId, edgeId: edge.id, weight: edge.weight });
+      result.push({
+        neighborId: edge.sourceId,
+        edgeId: edge.id,
+        weight: edge.weight,
+      });
     }
   }
   return result;

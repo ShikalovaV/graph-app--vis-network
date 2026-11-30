@@ -21,23 +21,23 @@ export interface GraphState {
 }
 
 export type AlgorithmStepType =
-  | 'visit'      // посетили узел
-  | 'enqueue'    // добавили в очередь/стек
-  | 'dequeue'    // извлекли
-  | 'check-edge' // рассматриваем ребро
-  | 'relax'      // обновили расстояние (Dijkstra)
-  | 'finish'     // алгоритм завершён
-  | 'path'       // найден путь
+  | 'visit'
+  | 'enqueue'
+  | 'dequeue'
+  | 'check-edge'
+  | 'relax'
+  | 'finish'
+  | 'path'
 
 export interface AlgorithmStep {
   type: AlgorithmStepType
   nodeId?: string
   edgeId?: string
-  visited: string[]           // множество посещённых на этом шаге
-  frontier: string[]          // стек или очередь
-  distances?: Record<string, number>  // только для Dijkstra
-  parents?: Record<string, string | null> // для восстановления пути (nodeId -> parentId)
-  message: string             // читаемое описание шага
+  visited: string[]
+  frontier: string[]
+  distances?: Record<string, number>
+  parents?: Record<string, string | null>
+  message: string
 }
 
 export interface SerializedGraph {

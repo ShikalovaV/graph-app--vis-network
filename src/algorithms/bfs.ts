@@ -1,4 +1,4 @@
-import { GraphNode, GraphEdge, AlgorithmStep } from "../types/graph";
+import type { GraphNode, GraphEdge, AlgorithmStep } from "../types/graph";
 
 function getNeighbors(
   nodeId: string,
