@@ -3,6 +3,11 @@ import { ref, onMounted, watch } from "vue";
 import { Network, DataSet } from "vis-network/standalone";
 import type { Network as NetworkType, Options } from "vis-network/standalone";
 import { useGraphStore } from "../stores/graphStore";
+import type { AlgorithmStep } from "../types/graph";
+
+const props = defineProps<{
+  currentStep?: AlgorithmStep | null;
+}>();
 
 const graphStore = useGraphStore();
 
@@ -26,10 +31,11 @@ const options: Options = {
   },
   edges: {
     width: 2,
-    smooth: false, 
+    smooth: false,
     font: {
       size: 14,
-      align: "middle",
+      align: "horizontal",
+      vadjust: 0,
     },
     arrows: {
       to: {
@@ -77,6 +83,56 @@ function convertToVisFormat() {
   return { visNodes, visEdges };
 }
 
+//Подсветка на основе currentStep
+function applyStepHighlight(step: AlgorithmStep | null | undefined) {
+  if (!nodesDataSet.value || !edgesDataSet.value) return;
+
+  //Сбрасываем цвета к дефолтным
+  const { visNodes, visEdges } = convertToVisFormat();
+  nodesDataSet.value.clear();
+  edgesDataSet.value.clear();
+  nodesDataSet.value.add(visNodes);
+  edgesDataSet.value.add(visEdges);
+
+  if (!step) return;
+
+  const visitedUpdates = step.visited.map((nodeId) => ({
+    id: nodeId,
+    color: {
+      background: "#22c55e",
+      border: "#12803d",
+    },
+  }));
+
+  const currentUpdates = step.nodeId
+    ? [
+        {
+          id: step.nodeId,
+          color: {
+            background: "#f59e0b",
+            border: "#d97706",
+          },
+        },
+      ]
+    : [];
+
+  const edgeUpdates = step.edgeId
+    ? [
+        {
+          id: step.edgeId,
+          color: {
+            color: "#f59e0b",
+            highlight: "#f59e0b",
+          },
+          width: 4,
+        },
+      ]
+    : [];
+
+  nodesDataSet.value.update([...visitedUpdates, ...currentUpdates]);
+  edgesDataSet.value.update(edgeUpdates);
+}
+
 onMounted(() => {
   // console.log("GraphCanvas монтируется...");
   // console.log("Контейнер:", containerRef.value);
@@ -102,6 +158,11 @@ onMounted(() => {
   network = new Network(containerRef.value, data, options);
   // console.log("Network создан:", network);
 
+  setTimeout(() => {
+    network?.redraw();
+    network?.fit();
+  }, 100);
+
   network.on("click", (params) => {
     console.log("Клик по графу:", params);
     if (params.nodes.length > 0) {
@@ -120,7 +181,7 @@ onMounted(() => {
     if (params.nodes.length > 0) {
       const nodeId = params.nodes[0];
       const position = network!.getPosition(nodeId);
-      console.log("Перетащили узел:", nodeId, "на позицию:", position);
+      // console.log("Перетащили узел:", nodeId, "на позицию:", position);
       graphStore.updateNodePosition(nodeId, position.x, position.y);
     }
   });
@@ -137,8 +198,17 @@ watch(
     edgesDataSet.value.clear();
     nodesDataSet.value.add(visNodes);
     edgesDataSet.value.add(visEdges);
+
+    applyStepHighlight(props.currentStep);
   },
-  { deep: true }
+  { deep: true },
+);
+
+watch(
+  () => props.currentStep,
+  (step) => {
+    applyStepHighlight(step);
+  },
 );
 
 defineExpose({
