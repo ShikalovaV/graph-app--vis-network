@@ -4,6 +4,7 @@ import { useGraphStore } from "./stores/graphStore";
 import type { AlgorithmStep } from "./types/graph.ts";
 import GraphCanvas from "./components/GraphCanvas.vue";
 import AlgorithmPanel from "./components/AlgorithmPanel.vue";
+import NodeEditor from "./components/NodeEditor.vue";
 
 const graphStore = useGraphStore();
 const currentStep = ref<AlgorithmStep | null>(null);
@@ -32,6 +33,10 @@ onMounted(() => {
     </header>
 
     <div class="app-body">
+      <aside class="sidebar left-sidebar">
+        <NodeEditor />
+      </aside>
+
       <main class="canvas-area">
         <GraphCanvas :current-step="currentStep" />
       </main>
@@ -104,6 +109,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+.left-sidebar {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
 }
 
 .canvas-area {
