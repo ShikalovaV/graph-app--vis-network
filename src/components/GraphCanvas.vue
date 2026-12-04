@@ -164,7 +164,7 @@ onMounted(() => {
   }, 100);
 
   network.on("click", (params) => {
-    console.log("Клик по графу:", params);
+    // console.log("Клик по графу:", params);
     if (params.nodes.length > 0) {
       graphStore.selectedNodeId = params.nodes[0];
       graphStore.selectedEdgeId = undefined;
