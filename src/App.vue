@@ -5,6 +5,7 @@ import type { AlgorithmStep } from "./types/graph.ts";
 import GraphCanvas from "./components/GraphCanvas.vue";
 import AlgorithmPanel from "./components/AlgorithmPanel.vue";
 import NodeEditor from "./components/NodeEditor.vue";
+import EdgeEditor from "./components/EdgeEditor.vue";
 
 const graphStore = useGraphStore();
 const currentStep = ref<AlgorithmStep | null>(null);
@@ -35,6 +36,7 @@ onMounted(() => {
     <div class="app-body">
       <aside class="sidebar left-sidebar">
         <NodeEditor />
+        <EdgeEditor />
       </aside>
 
       <main class="canvas-area">
@@ -112,7 +114,6 @@ body {
 }
 
 .left-sidebar {
-  background: transparent;
   box-shadow: none;
   padding: 0;
 }
