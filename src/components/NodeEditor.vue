@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { useGraphStore } from "../stores/graphStore";
+import { useGraphLayout } from "../composables/useGraphLayout";
 
 const graphStore = useGraphStore();
+const { layoutCircle } = useGraphLayout();
+
 const newNodeName = ref("");
 
 const selectedNode = computed(() => {
@@ -42,6 +45,20 @@ function renameNode() {
     graphStore.renameNode(selectedNode.value.id, newName.trim());
   }
 }
+
+function arrangeInCircle() {
+  if (graphStore.nodes.length === 0) {
+    alert("Нет узлов для расстановки");
+    return;
+  }
+
+  const radius = Math.min(300, Math.max(150, graphStore.nodes.length * 80));
+  const centerX = 400;
+  const centerY = 300;
+
+  const positions = layoutCircle(graphStore.nodes, centerX, centerY, radius);
+  graphStore.applyLayout(positions);
+}
 </script>
 
 <template>
@@ -55,6 +72,16 @@ function renameNode() {
         @keyup.enter="addNode"
       />
       <button @click="addNode">Добавить</button>
+    </div>
+
+    <div class="layout-section">
+      <button
+        @click="arrangeInCircle"
+        class="btn-layout"
+        :disabled="graphStore.nodes.length === 0"
+      >
+        ⭕ Расставить по кругу
+      </button>
     </div>
 
     <div class="nodes-list">
@@ -81,7 +108,9 @@ function renameNode() {
 
     <div v-if="selectedNode" class="selected-actions">
       <button @click="renameNode">Переименовать</button>
-      <button @click="deleteSelectedNode" class="danger">Удалить выбранный</button>
+      <button @click="deleteSelectedNode" class="danger">
+        Удалить выбранный
+      </button>
     </div>
   </div>
 </template>
@@ -226,5 +255,31 @@ function renameNode() {
 
 .selected-actions button.danger:hover {
   background: #dc2626;
+}
+
+.layout-section {
+  margin-bottom: 12px;
+}
+
+.btn-layout {
+  width: 100%;
+  padding: 8px 12px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn-layout:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.btn-layout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 </style>
