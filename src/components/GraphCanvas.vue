@@ -235,4 +235,10 @@ defineExpose({
   background: #f8fafc;
   position: relative;
 }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 </style>

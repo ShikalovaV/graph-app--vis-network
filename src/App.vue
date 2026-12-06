@@ -53,22 +53,6 @@ onMounted(() => {
 </template>
 
 <style>
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-#app {
-  width: 100%;
-  height: 100vh;
-  margin: 0;
-  padding: 0;
-}
-
 .app {
   display: flex;
   flex-direction: column;
@@ -109,15 +93,8 @@ body {
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   overflow-y: auto;
-  padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-
-.left-sidebar {
-  box-shadow: none;
-  padding: 0;
 }
 
 .canvas-area {
@@ -129,7 +106,26 @@ body {
   position: relative;
 }
 
-.right-sidebar {
-  width: 320px;
+@media (max-width: 900px) {
+  .sidebar {
+    width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .left-sidebar,
+  .right-sidebar {
+    max-height: 200px;
+  }
 }
 </style>

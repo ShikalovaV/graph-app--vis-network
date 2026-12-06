@@ -238,7 +238,7 @@ const getNodeName = computed(() => {
 }
 
 .control-group {
-  margin-bottom: 12px;
+  margin-bottom: 24px;
 }
 
 .control-group label {
@@ -251,8 +251,8 @@ const getNodeName = computed(() => {
 select {
   width: 100%;
   padding: 8px 12px;
+   border: 1px solid #475569;
   border-radius: 8px;
-  border: none;
   background: #1e293b;
   color: white;
   font-size: 13px;

@@ -169,14 +169,14 @@ function getNodeName(nodeId: string): string {
 .add-edge {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
   margin-bottom: 16px;
 }
 
 .form-row {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 }
 
 .form-row label {
@@ -189,10 +189,11 @@ function getNodeName(nodeId: string): string {
 .form-row input[type="number"] {
   padding: 8px 12px;
   border: 1px solid #475569;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 13px;
   background: #1e293b;
   color: white;
+  cursor: pointer;
 }
 
 .form-row input[type="number"] {
@@ -243,7 +244,6 @@ function getNodeName(nodeId: string): string {
   border: 1px solid #475569;
   border-radius: 6px;
   padding: 8px;
-  background: rgba(15, 23, 42, 0.5);
 }
 
 .edge-item {
