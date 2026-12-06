@@ -6,6 +6,7 @@ import GraphCanvas from "./components/GraphCanvas.vue";
 import AlgorithmPanel from "./components/AlgorithmPanel.vue";
 import NodeEditor from "./components/NodeEditor.vue";
 import EdgeEditor from "./components/EdgeEditor.vue";
+import ImportExport from "./components/ImportExport.vue";
 
 const graphStore = useGraphStore();
 const currentStep = ref<AlgorithmStep | null>(null);
@@ -45,6 +46,7 @@ onMounted(() => {
 
       <aside class="sidebar right-sidebar">
         <AlgorithmPanel @step-change="currentStep = $event" />
+        <ImportExport />
       </aside>
     </div>
   </div>
