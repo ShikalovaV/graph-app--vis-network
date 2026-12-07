@@ -97,6 +97,10 @@ onMounted(() => {
   flex-direction: column;
 }
 
+.right-sidebar {
+  justify-content: space-between;
+}
+
 .canvas-area {
   flex: 1;
   background: white;
