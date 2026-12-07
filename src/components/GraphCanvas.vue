@@ -211,6 +211,41 @@ watch(
   },
 );
 
+// Подсвечивание выбранного узла при изменении из панелей
+watch(
+  () => graphStore.selectedNodeId,
+  (nodeId) => {
+    if (!network || !nodesDataSet.value || !edgesDataSet.value) return;
+
+    const { visNodes, visEdges } = convertToVisFormat();
+
+    if (nodeId) {
+      const selectedNodeIndex = visNodes.findIndex((n) => n.id === nodeId);
+      if (selectedNodeIndex !== -1) {
+        (visNodes[selectedNodeIndex] as any).color = {
+          background: "#8b5cf6",
+          border: "#6d28d9",
+        };
+      }
+
+      visEdges.forEach((e) => {
+        if (e.from === nodeId || e.to === nodeId) {
+          (e as any).color = {
+            color: "#f59e0b",
+            highlight: "#f59e0b",
+          };
+          (e as any).width = 3;
+        }
+      });
+    }
+
+    nodesDataSet.value.clear();
+    edgesDataSet.value.clear();
+    nodesDataSet.value.add(visNodes);
+    edgesDataSet.value.add(visEdges);
+  }
+);
+
 defineExpose({
   fit: () => network?.fit(),
   zoomIn: () => {
