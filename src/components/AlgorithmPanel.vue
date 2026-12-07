@@ -33,6 +33,15 @@ watch(startNodeId, (newNodeId) => {
   }
 });
 
+watch(
+  () => graphStore.selectedNodeId,
+  (newId) => {
+    if (newId && newId !== startNodeId.value) {
+      startNodeId.value = newId;
+    }
+  }
+);
+
 function initialize() {
   if (!startNodeId.value) {
     alert("Выберите стартовый узел");
