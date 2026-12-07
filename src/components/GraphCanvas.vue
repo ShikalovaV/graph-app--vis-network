@@ -246,6 +246,32 @@ watch(
   }
 );
 
+// Подсвечивание выбранного ребра при изменении из панели
+watch(
+  () => graphStore.selectedEdgeId,
+  (edgeId) => {
+    if (!network || !nodesDataSet.value || !edgesDataSet.value) return;
+
+    const { visNodes, visEdges } = convertToVisFormat();
+
+    if (edgeId) {
+      const selectedEdgeIndex = visEdges.findIndex((e) => e.id === edgeId);
+      if (selectedEdgeIndex !== -1) {
+        (visEdges[selectedEdgeIndex] as any).color = {
+          color: "#f59e0b",
+          highlight: "#f59e0b",
+        };
+        (visEdges[selectedEdgeIndex] as any).width = 3;
+      }
+    }
+
+    nodesDataSet.value.clear();
+    edgesDataSet.value.clear();
+    nodesDataSet.value.add(visNodes);
+    edgesDataSet.value.add(visEdges);
+  }
+);
+
 defineExpose({
   fit: () => network?.fit(),
   zoomIn: () => {
